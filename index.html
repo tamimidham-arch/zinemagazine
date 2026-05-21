@@ -1049,8 +1049,8 @@ let supabaseClient = null;
 let isSupabaseConnected = false;
 
 try {
-  if (supabases && SUPABASE_CONFIG.url !== 'https://mnsjpnmmwspmtmhcodwd.supabase.co') {
-    supabaseClient = supabases.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  if (supabase && SUPABASE_CONFIG.url !== 'https://mnsjpnmmwspmtmhcodwd.supabase.co') {
+    supabaseClient = supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
     isSupabaseConnected = true;
     console.log('Supabase client initialized');
   } else {

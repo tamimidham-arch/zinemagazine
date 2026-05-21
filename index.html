@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZINE CORNER — Ruang Zine Independen</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Supabase Script - versi yang lebih stabil -->
+<script src="https://unpkg.com/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <style>
-  /* ─── RESET & BASE ─── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
   :root {
     --white: #fafaf8;
@@ -24,36 +28,40 @@
     --font-ui: 'Helvetica Neue', 'Arial', sans-serif;
   }
 
-  html { scroll-behavior: smooth; }
-
   body {
     background: var(--white);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 15px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
   }
 
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
 
-  /* ─── UTILITY ─── */
-  .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-
-  /* ─── HEADER ─── */
+  /* Header */
   #site-header {
     border-bottom: 1px solid var(--rule);
     background: var(--white);
-    position: sticky; top: 0; z-index: 100;
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
+
   .header-inner {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 14px 20px;
-    max-width: 1060px; margin: 0 auto;
+    max-width: 1060px;
+    margin: 0 auto;
     gap: 16px;
+    flex-wrap: wrap;
   }
+
   .site-logo {
     font-family: var(--font-ui);
     font-size: 13px;
@@ -61,32 +69,37 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink);
-    flex-shrink: 0;
+    cursor: pointer;
   }
+
   .site-logo span {
     color: var(--accent);
-    margin-right: 4px;
   }
+
   .site-tagline {
     font-size: 11px;
     color: var(--ink-faint);
     font-family: var(--font-ui);
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
   }
+
   nav {
-    display: flex; gap: 20px; align-items: center;
+    display: flex;
+    gap: 20px;
+    align-items: center;
     font-family: var(--font-ui);
     font-size: 12px;
-    letter-spacing: 0.06em;
   }
+
   nav a {
     color: var(--ink-light);
-    border-bottom: 1px solid transparent;
-    padding-bottom: 1px;
-    transition: color 0.15s, border-color 0.15s;
+    text-decoration: none;
+    transition: color 0.15s;
   }
-  nav a:hover { color: var(--ink); border-color: var(--ink); }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
   .btn-submit {
     background: var(--ink);
     color: var(--white) !important;
@@ -95,19 +108,23 @@
     letter-spacing: 0.1em;
     font-family: var(--font-ui);
     text-transform: uppercase;
-    border: none; cursor: pointer;
+    border: none;
+    cursor: pointer;
     transition: background 0.15s;
-    border-bottom: none !important;
   }
-  .btn-submit:hover { background: var(--accent) !important; }
 
-  /* ─── HERO BANNER ─── */
+  .btn-submit:hover {
+    background: var(--accent) !important;
+  }
+
+  /* Hero */
   .hero {
     border-bottom: 1px solid var(--rule);
     background: var(--off-white);
     padding: 40px 20px 32px;
     text-align: center;
   }
+
   .hero-kicker {
     font-family: var(--font-ui);
     font-size: 10px;
@@ -116,481 +133,515 @@
     color: var(--ink-faint);
     margin-bottom: 14px;
   }
+
   .hero h1 {
     font-size: clamp(28px, 5vw, 44px);
     font-weight: normal;
-    letter-spacing: -0.01em;
     line-height: 1.2;
     margin-bottom: 14px;
   }
-  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
   .hero-sub {
     font-size: 14px;
     color: var(--ink-light);
     max-width: 480px;
     margin: 0 auto 22px;
-    line-height: 1.65;
   }
-  .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
   .btn-primary {
-    background: var(--ink); color: var(--white);
-    padding: 9px 22px; font-family: var(--font-ui);
-    font-size: 12px; letter-spacing: 0.1em;
-    text-transform: uppercase; cursor: pointer;
+    background: var(--ink);
+    color: var(--white);
+    padding: 9px 22px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
     transition: background 0.15s;
     border: 1px solid var(--ink);
   }
-  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
   .btn-secondary {
-    background: transparent; color: var(--ink);
-    padding: 9px 22px; font-family: var(--font-ui);
-    font-size: 12px; letter-spacing: 0.1em;
-    text-transform: uppercase; cursor: pointer;
+    background: transparent;
+    color: var(--ink);
+    padding: 9px 22px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
     border: 1px solid var(--rule);
     transition: border-color 0.15s;
   }
-  .btn-secondary:hover { border-color: var(--ink); }
 
-  /* ─── MARQUEE ─── */
-  .marquee-bar {
-    background: var(--ink);
-    color: var(--white);
-    font-family: var(--font-ui);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    padding: 8px 0;
-    overflow: hidden;
-    white-space: nowrap;
+  .btn-secondary:hover {
+    border-color: var(--ink);
   }
-  .marquee-inner {
-    display: inline-block;
-    animation: marquee 28s linear infinite;
-  }
-  .marquee-inner span { margin: 0 32px; opacity: 0.7; }
-  .marquee-inner b { opacity: 1; }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* ─── SECTION COMMONS ─── */
-  .section { padding: 28px 0; border-bottom: 1px solid var(--rule); }
-  .section:last-of-type { border-bottom: none; }
+  /* Sections */
+  .section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
 
   .section-header {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin-bottom: 24px; gap: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 12px;
   }
+
   .section-title {
     font-family: var(--font-ui);
-    font-size: 11px; font-weight: 700;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink);
-    display: flex; align-items: center; gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
+
   .section-title::before {
     content: '';
-    display: inline-block; width: 16px; height: 1px;
+    display: inline-block;
+    width: 16px;
+    height: 1px;
     background: var(--accent);
   }
-  .section-more {
-    font-family: var(--font-ui);
-    font-size: 11px; letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1px;
-    transition: color 0.15s, border-color 0.15s;
-    cursor: pointer;
-  }
-  .section-more:hover { color: var(--ink); border-color: var(--ink); }
 
-  /* ─── GRID ─── */
+  /* Grid */
   .zine-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 16px 12px;
-  }
-  .zine-grid-wide {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 20px;
   }
 
-  /* ─── ZINE CARD ─── */
+  /* Card */
   .zine-card {
     cursor: pointer;
     transition: opacity 0.15s;
   }
-  .zine-card:hover { opacity: 0.8; }
-  .zine-card:hover .card-cover img { transform: scale(1.02); }
+
+  .zine-card:hover {
+    opacity: 0.8;
+  }
 
   .card-cover {
     aspect-ratio: 3/4;
     background: var(--paper);
     overflow: hidden;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     position: relative;
   }
+
   .card-cover img {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
   }
-  .card-cover .cover-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
+
+  .cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: var(--font-ui);
-    font-size: 11px; letter-spacing: 0.1em;
+    font-size: 11px;
     color: var(--ink-faint);
     text-transform: uppercase;
-    flex-direction: column; gap: 6px;
+    flex-direction: column;
+    gap: 6px;
   }
-  .card-cover .cover-placeholder .cover-initial {
-    font-size: 32px; font-family: var(--font-body);
-    font-style: italic; color: var(--rule);
+
+  .cover-initial {
+    font-size: 32px;
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--rule);
   }
 
   .ai-badge {
-    position: absolute; bottom: 8px; right: 8px;
-    font-family: var(--font-ui); font-size: 9px;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-family: var(--font-ui);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     padding: 3px 6px;
-    background: rgba(26,26,24,0.82); color: var(--white);
+    background: rgba(26, 26, 24, 0.82);
+    color: var(--white);
   }
-  .ai-badge.human { background: rgba(26,26,24,0.6); }
-  .ai-badge.assisted { background: rgba(200,64,26,0.82); }
-  .ai-badge.synthetic { background: rgba(60,60,120,0.82); }
 
   .card-title {
-    font-size: 12px; font-weight: normal;
-    line-height: 1.35; margin-bottom: 3px;
-  }
-  .card-author {
-    font-family: var(--font-ui); font-size: 10px;
-    color: var(--ink-faint); margin-bottom: 4px;
-  }
-  .card-note {
-    font-size: 11px; color: var(--ink-light);
-    line-height: 1.45; margin-bottom: 6px;
-    display: -webkit-box; -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .card-meta {
-    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-  }
-  .tag {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    background: var(--tag-bg); color: var(--ink-light);
-    padding: 2px 7px;
-  }
-  .tag.price { background: var(--accent-soft); color: var(--accent); }
-  .hit-count {
-    font-family: var(--font-ui); font-size: 10px;
-    color: var(--ink-faint); margin-left: auto;
-    display: flex; align-items: center; gap: 3px;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.35;
+    margin-bottom: 4px;
   }
 
-  /* ─── HIGHLIGHT (first section) ─── */
+  .card-author {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .card-note {
+    font-size: 10px;
+    color: var(--ink-light);
+    line-height: 1.4;
+    margin-bottom: 6px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .tag {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--tag-bg);
+    color: var(--ink-light);
+    padding: 2px 7px;
+  }
+
+  .tag.price {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .hit-count {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Highlight Card */
   .highlight-card {
     display: grid;
-    grid-template-columns: 130px 1fr;
-    gap: 20px; align-items: start;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
     cursor: pointer;
     transition: opacity 0.15s;
   }
-  .highlight-card:hover { opacity: 0.85; }
+
+  .highlight-card:hover {
+    opacity: 0.85;
+  }
+
   .highlight-cover {
     aspect-ratio: 3/4;
-    background: var(--paper); overflow: hidden;
+    background: var(--paper);
+    overflow: hidden;
   }
+
   .highlight-cover img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.3s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .highlight-card:hover .highlight-cover img { transform: scale(1.02); }
-  .highlight-cover-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-body); font-style: italic;
-    font-size: 28px; color: var(--rule);
-  }
-  .highlight-body { padding-top: 4px; }
+
   .highlight-kicker {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 8px;
-  }
-  .highlight-title {
-    font-size: clamp(16px, 2.2vw, 22px);
-    font-weight: normal; line-height: 1.2;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
     margin-bottom: 8px;
   }
+
+  .highlight-title {
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
   .highlight-author {
-    font-family: var(--font-ui); font-size: 11px;
-    color: var(--ink-faint); margin-bottom: 10px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
   }
+
   .highlight-note {
-    font-size: 12px; color: var(--ink-light);
-    line-height: 1.6; margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.5;
+    margin-bottom: 12px;
     border-left: 2px solid var(--rule);
-    padding-left: 10px;
+    padding-left: 12px;
   }
-  .highlight-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .highlight-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
   .highlight-cta {
-    font-family: var(--font-ui); font-size: 12px;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--ink); border-bottom: 1px solid var(--ink);
-    padding-bottom: 1px; display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: inline-block;
     transition: color 0.15s;
   }
-  .highlight-cta:hover { color: var(--accent); border-color: var(--accent); }
 
-  /* ─── GENRE TABS ─── */
+  /* Genre Tabs */
   .genre-tabs {
-    display: flex; gap: 0; flex-wrap: wrap;
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--rule);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
+
   .genre-tab {
-    font-family: var(--font-ui); font-size: 11px;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 9px 16px; cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    cursor: pointer;
     color: var(--ink-faint);
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
-    transition: color 0.15s, border-color 0.15s;
-    background: none; border-top: none; border-left: none; border-right: none;
-  }
-  .genre-tab:hover { color: var(--ink); }
-  .genre-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
-
-  /* ─── MODAL ─── */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(26,26,24,0.65);
-    align-items: flex-start; justify-content: center;
-    padding: 24px 16px; overflow-y: auto;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--white);
-    max-width: 680px; width: 100%;
-    margin: auto;
-    position: relative;
-  }
-  .modal-close {
-    position: absolute; top: 16px; right: 16px;
-    background: none; border: none;
-    font-family: var(--font-ui); font-size: 20px;
-    color: var(--ink-faint); cursor: pointer; z-index: 1;
-    line-height: 1;
-    transition: color 0.1s;
-  }
-  .modal-close:hover { color: var(--ink); }
-  .modal-cover {
-    aspect-ratio: 3/2;
-    background: var(--paper); overflow: hidden;
-  }
-  .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
-  .modal-cover-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-body); font-style: italic;
-    font-size: 64px; color: var(--rule);
-  }
-  .modal-body { padding: 28px 28px 32px; }
-  .modal-kicker {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 10px;
-  }
-  .modal-title {
-    font-size: 26px; font-weight: normal;
-    line-height: 1.2; margin-bottom: 8px;
-  }
-  .modal-author {
-    font-family: var(--font-ui); font-size: 12px;
-    color: var(--ink-faint); margin-bottom: 20px;
-  }
-  .modal-note {
-    font-size: 14px; color: var(--ink-light);
-    line-height: 1.75; margin-bottom: 24px;
-    border-left: 2px solid var(--paper);
-    padding: 12px 16px;
-    background: var(--off-white);
-  }
-  .modal-note-label {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 8px;
-    display: block;
-  }
-  .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
-  .modal-stats {
-    font-family: var(--font-ui); font-size: 11px;
-    color: var(--ink-faint); margin-bottom: 24px;
-    display: flex; gap: 20px; flex-wrap: wrap;
-  }
-  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-  .modal-btn {
-    font-family: var(--font-ui); font-size: 11px;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 9px 20px; cursor: pointer;
-    transition: all 0.15s;
-    border: 1px solid var(--rule);
-    background: transparent; color: var(--ink);
-  }
-  .modal-btn:hover { border-color: var(--ink); }
-  .modal-btn.primary {
-    background: var(--ink); color: var(--white);
-    border-color: var(--ink);
-  }
-  .modal-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
-  .modal-btn.support { border-color: var(--accent); color: var(--accent); }
-  .modal-btn.support:hover { background: var(--accent); color: var(--white); }
-
-  /* Payment info */
-  .payment-info {
-    border-top: 1px solid var(--rule);
-    padding-top: 20px;
-  }
-  .payment-label {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 12px;
-    display: block;
-  }
-  .payment-methods {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
-  .payment-method {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 5px 10px; border: 1px solid var(--rule);
-    color: var(--ink-light);
-  }
-  .payment-note {
-    font-size: 12px; color: var(--ink-faint);
-    margin-top: 10px; line-height: 1.5;
-    font-style: italic;
+    background: none;
+    border: none;
+    transition: color 0.15s;
   }
 
-  /* Location viewer in modal */
-  .reader-location {
-    font-family: var(--font-ui); font-size: 11px;
-    color: var(--ink-faint); font-style: italic;
-    margin-top: 4px;
+  .genre-tab:hover {
+    color: var(--ink);
   }
 
-  /* ─── STATS BAR ─── */
+  .genre-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* Stats Bar */
   .stats-bar {
     background: var(--off-white);
     border-bottom: 1px solid var(--rule);
     padding: 10px 0;
   }
-  .stats-inner {
-    display: flex; gap: 24px; flex-wrap: wrap;
-    font-family: var(--font-ui); font-size: 11px;
-    color: var(--ink-faint); letter-spacing: 0.04em;
-  }
-  .stats-inner b { color: var(--ink); font-weight: 600; }
 
-  /* ─── CONTACT / FOOTER ─── */
+  .stats-inner {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .stats-inner b {
+    color: var(--ink);
+  }
+
+  /* Marquee */
+  .marquee-bar {
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 24, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--white);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--ink-faint);
+    z-index: 1;
+  }
+
+  .modal-cover {
+    aspect-ratio: 16/9;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .modal-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-body {
+    padding: 28px;
+  }
+
+  /* Loading & Empty State */
+  .loading-state {
+    text-align: center;
+    padding: 40px 0;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--off-white);
+    border: 1px solid var(--rule);
+  }
+
+  /* Footer */
   footer {
     border-top: 1px solid var(--rule);
     padding: 40px 0 32px;
-    background: var(--white);
-  }
-  .footer-inner {
-    max-width: 1060px; margin: 0 auto; padding: 0 20px;
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 32px;
-  }
-  .footer-col-title {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 14px;
-  }
-  .footer-links { display: flex; flex-direction: column; gap: 8px; }
-  .footer-links a {
-    font-family: var(--font-ui); font-size: 12px;
-    color: var(--ink-light);
-    border-bottom: 1px solid transparent;
-    display: inline-block;
-    padding-bottom: 1px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .footer-links a:hover { color: var(--ink); border-color: var(--rule); }
-  .footer-about {
-    font-size: 13px; color: var(--ink-faint);
-    line-height: 1.65;
-  }
-  .footer-bottom {
-    max-width: 1060px; margin: 28px auto 0;
-    padding: 16px 20px 0;
-    border-top: 1px solid var(--rule);
-    font-family: var(--font-ui); font-size: 11px;
-    color: var(--ink-faint); letter-spacing: 0.04em;
-    display: flex; justify-content: space-between; flex-wrap: wrap;
-    gap: 6px;
+    margin-top: 20px;
   }
 
-  /* ─── NOTICE BANNER ─── */
+  .footer-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--ink-light);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--ink);
+  }
+
+  .footer-about {
+    font-size: 13px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+
+  .footer-bottom {
+    max-width: 1060px;
+    margin: 28px auto 0;
+    padding: 16px 20px 0;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
   .notice-banner {
     background: var(--accent-soft);
     border-left: 3px solid var(--accent);
     padding: 12px 20px;
-    margin-bottom: 28px;
-    font-size: 13px; color: var(--ink-light);
-    line-height: 1.55;
-  }
-  .notice-banner strong { color: var(--accent); }
-
-  /* ─── LOADING & EMPTY STATE ─── */
-  .loading-state {
-    text-align: center; padding: 40px 0;
-    font-family: var(--font-ui); font-size: 12px;
-    letter-spacing: 0.08em; color: var(--ink-faint);
-    text-transform: uppercase;
-  }
-  .loading-state::after {
-    content: ''; display: block; width: 24px; height: 1px;
-    background: var(--rule); margin: 12px auto 0;
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
-  
-  .empty-state {
-    text-align: center; padding: 60px 20px;
-    font-family: var(--font-ui); font-size: 13px;
-    color: var(--ink-faint);
-    background: var(--off-white);
-    border: 1px solid var(--rule);
-    margin: 20px 0;
-  }
-  .empty-state-icon {
-    font-size: 48px; margin-bottom: 16px;
-    opacity: 0.5;
-  }
-  .empty-state button {
-    margin-top: 20px;
+    margin: 32px 0 20px;
+    font-size: 13px;
   }
 
-  /* ─── MOBILE ─── */
-  @media (max-width: 680px) {
-    .header-inner { flex-wrap: wrap; gap: 10px; }
-    .site-tagline { display: none; }
-    nav { gap: 12px; }
-    .hero { padding: 28px 16px 24px; }
-    .highlight-card { grid-template-columns: 1fr; }
-    .highlight-cover { aspect-ratio: 3/2; }
-    .footer-inner { grid-template-columns: 1fr; gap: 24px; }
-    .footer-bottom { flex-direction: column; }
-    .zine-grid { grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
-    .modal-body { padding: 20px 16px 24px; }
-  }
-  @media (max-width: 400px) {
-    .zine-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  /* ─── ADMIN PANEL (tersembunyi) ─── */
+  /* Admin Panel */
   .admin-trigger-area {
     position: fixed;
     bottom: 20px;
@@ -601,75 +652,59 @@
     cursor: pointer;
     z-index: 998;
   }
+
   .admin-panel {
     display: none;
     position: fixed;
     bottom: 80px;
     left: 20px;
-    width: 300px;
+    width: 260px;
     background: var(--white);
     border: 1px solid var(--rule);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
     border-radius: 8px;
     z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   }
+
   .admin-panel.open {
     display: block;
   }
+
   .admin-header {
     padding: 12px 16px;
     border-bottom: 1px solid var(--rule);
     font-family: var(--font-ui);
     font-size: 11px;
     font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    background: var(--off-white);
-    border-radius: 8px 8px 0 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .admin-header button {
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--ink-faint);
-  }
-  .admin-body {
-    padding: 12px 0;
-  }
+
   .admin-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     padding: 10px 16px;
     cursor: pointer;
-    transition: background 0.1s;
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 12px;
     border-bottom: 1px solid var(--rule);
+    transition: background 0.1s;
   }
-  .admin-item:last-child {
-    border-bottom: none;
-  }
+
   .admin-item:hover {
     background: var(--off-white);
   }
-  .admin-item-icon {
-    font-size: 18px;
-  }
+
   .admin-item.danger {
     color: var(--accent);
   }
+
   .toast-message {
     position: fixed;
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--ink);
-    color: var(--white);
+    color: white;
     padding: 8px 20px;
     border-radius: 40px;
     font-family: var(--font-ui);
@@ -679,67 +714,62 @@
     transition: opacity 0.2s;
     pointer-events: none;
   }
+
   .toast-message.show {
     opacity: 1;
   }
 
-  /* ─── PAGE SECTIONS TOGGLE ─── */
-  #main-content { display: block; }
-  #contact-page { display: none; padding: 52px 0; }
-  #contact-page.active { display: block; }
-  #about-page { display: none; padding: 52px 0; }
-  #about-page.active { display: block; }
-
-  .page-title {
-    font-size: 24px; font-weight: normal;
-    margin-bottom: 28px;
-  }
-  .prose { font-size: 14px; color: var(--ink-light); line-height: 1.8; max-width: 560px; }
-  .prose p { margin-bottom: 16px; }
-  .prose p:last-child { margin-bottom: 0; }
-
-  .contact-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px; margin-top: 28px;
-  }
-  .contact-item {
-    border: 1px solid var(--rule);
-    padding: 18px 16px;
-    transition: border-color 0.15s;
-  }
-  .contact-item:hover { border-color: var(--ink); }
-  .contact-item a { display: block; }
-  .contact-platform {
-    font-family: var(--font-ui); font-size: 10px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 6px;
-  }
-  .contact-handle {
-    font-size: 14px; color: var(--ink);
-  }
-
-  /* Scroll top */
   #scroll-top {
-    position: fixed; bottom: 24px; right: 24px;
-    width: 38px; height: 38px;
-    background: var(--ink); color: var(--white);
-    border: none; cursor: pointer;
-    font-size: 16px; z-index: 150;
-    display: none; align-items: center; justify-content: center;
-    transition: background 0.15s;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
   }
-  #scroll-top.visible { display: flex; }
-  #scroll-top:hover { background: var(--accent); }
+
+  #scroll-top.visible {
+    display: flex;
+  }
+
+  #about-page, #contact-page {
+    display: none;
+    padding: 40px 0;
+  }
+
+  #about-page.active, #contact-page.active {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .highlight-card {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .header-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     HEADER
-═══════════════════════════════════════════ -->
 <header id="site-header">
   <div class="header-inner">
-    <div class="site-logo" onclick="showPage('main')" style="cursor:pointer">
+    <div class="site-logo" onclick="showPage('main')">
       <span>✦</span>ZINE CORNER
     </div>
     <div class="site-tagline">Ruang Zine Independen Indonesia</div>
@@ -752,36 +782,21 @@
   </div>
 </header>
 
-<!-- ═══════════════════════════════════════════
-     STATS BAR
-═══════════════════════════════════════════ -->
 <div class="stats-bar">
   <div class="container">
-    <div class="stats-inner" id="stats-bar">
-      <span>Memuat data…</span>
-    </div>
+    <div class="stats-inner" id="stats-bar">Memuat data...</div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     MARQUEE
-═══════════════════════════════════════════ -->
-<div class="marquee-bar" aria-hidden="true">
-  <div class="marquee-inner" id="marquee-inner">
-    <!-- filled by JS -->
-  </div>
+<div class="marquee-bar">
+  <div class="marquee-inner" id="marquee-inner"></div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     MAIN CONTENT
-═══════════════════════════════════════════ -->
 <div id="main-content">
-
-  <!-- HERO -->
   <section class="hero">
     <p class="hero-kicker">Ruang Budaya Digital Kecil</p>
     <h1>Tempat zine <em>hidup</em>,<br>bukan sekadar dijual.</h1>
-    <p class="hero-sub">ZINE CORNER menerima karya tulisan tangan, zine emosional, AI-assisted writing, experimental writing, dan ekspresi personal. Autentisitas lebih penting dari kesempurnaan.</p>
+    <p class="hero-sub">ZINE CORNER menerima karya tulisan tangan, zine emosional, AI-assisted writing, experimental writing, dan ekspresi personal.</p>
     <div class="hero-actions">
       <button class="btn-primary" onclick="openSubmitForm()">Kirimkan Zinemu</button>
       <button class="btn-secondary" onclick="document.getElementById('genre-section').scrollIntoView({behavior:'smooth'})">Jelajahi Genre</button>
@@ -789,184 +804,117 @@
   </section>
 
   <div class="container">
-
-    <!-- NOTICE -->
-    <div class="notice-banner" style="margin-top:32px">
-      <strong>Transparansi AI diperbolehkan.</strong> Kami percaya kejujuran adalah bagian dari identitas karya. Setiap zine menampilkan status penulisannya — Human Written, AI Assisted, atau Experimental Synthetic.
+    <div class="notice-banner">
+      <strong>Transparansi AI diperbolehkan.</strong> Setiap zine menampilkan status penulisannya.
     </div>
 
-    <!-- ─── 1. HIGHLIGHT ─── -->
-    <section class="section" id="highlight-section">
+    <section class="section">
       <div class="section-header">
         <h2 class="section-title">Zine Highlight</h2>
-        <span class="section-more" onclick="scrollToAll()">Lihat semua →</span>
       </div>
       <div id="highlight-container">
-        <div class="loading-state">Memuat highlight</div>
+        <div class="loading-state">Memuat highlight...</div>
       </div>
     </section>
 
-    <!-- ─── 2. GENRE ─── -->
     <section class="section" id="genre-section">
       <div class="section-header">
         <h2 class="section-title">Berdasarkan Genre</h2>
       </div>
-      <div class="genre-tabs" id="genre-tabs">
-        <!-- filled by JS -->
-      </div>
-      <div class="zine-grid zine-grid-wide" id="genre-grid">
-        <div class="loading-state">Memuat koleksi</div>
+      <div class="genre-tabs" id="genre-tabs"></div>
+      <div class="zine-grid" id="genre-grid">
+        <div class="loading-state">Memuat koleksi...</div>
       </div>
     </section>
 
-    <!-- ─── 3. PILIHAN EDITOR ─── -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Pilihan Editor</h2>
       </div>
       <div class="zine-grid" id="editor-grid">
-        <div class="loading-state">Memuat pilihan editor</div>
+        <div class="loading-state">Memuat...</div>
       </div>
     </section>
 
-    <!-- ─── 4 & 5. VIEWS + TERLARIS ─── -->
     <section class="section">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
         <div>
           <div class="section-header">
             <h2 class="section-title">Paling Banyak Dilihat</h2>
           </div>
-          <div id="popular-grid" class="zine-grid" style="grid-template-columns:1fr">
-            <div class="loading-state">Memuat data</div>
-          </div>
+          <div id="popular-grid" class="zine-grid" style="grid-template-columns:1fr"></div>
         </div>
         <div>
           <div class="section-header">
             <h2 class="section-title">Zine Paling Laris</h2>
           </div>
-          <div id="bestseller-grid" class="zine-grid" style="grid-template-columns:1fr">
-            <div class="loading-state">Memuat data</div>
-          </div>
+          <div id="bestseller-grid" class="zine-grid" style="grid-template-columns:1fr"></div>
         </div>
       </div>
     </section>
 
-    <!-- ─── 6. TERBARU ─── -->
-    <section class="section" id="terbaru-section">
+    <section class="section">
       <div class="section-header">
         <h2 class="section-title">Zine Terbaru</h2>
       </div>
-      <div class="zine-grid zine-grid-wide" id="new-grid">
-        <div class="loading-state">Memuat zine terbaru</div>
+      <div class="zine-grid" id="new-grid">
+        <div class="loading-state">Memuat zine terbaru...</div>
       </div>
     </section>
-
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     ABOUT PAGE
-═══════════════════════════════════════════ -->
 <div id="about-page">
   <div class="container">
-    <h2 class="page-title">Tentang ZINE CORNER</h2>
-    <div class="prose">
-      <p>ZINE CORNER adalah ruang digital sederhana untuk publikasi zine independen — tulisan emosional, creator note, dan ekspresi personal yang tidak menemukan tempat di platform mainstream.</p>
-      <p>Kami percaya autentisitas lebih penting dari kesempurnaan. Tulisan tangan, coretan, tangisan di atas kertas — semua memiliki tempat di sini.</p>
-      <p>Transparansi penggunaan AI adalah bagian dari identitas karya. Kami tidak menghakimi, kami hanya meminta kejujuran.</p>
-      <p>Kurasi dilakukan bukan untuk menyaring kualitas, tetapi untuk menjaga ruang ini dari spam dan kekacauan tanpa arah — agar setiap zine yang masuk betul-betul berasal dari niat.</p>
-      <p style="border-top:1px solid var(--rule); padding-top:16px; color:var(--ink-faint); font-size:13px; font-style:italic;">"Bukan marketplace. Bukan galeri elit. Hanya perpustakaan komunitas yang kecil dan jujur."</p>
+    <h2>Tentang ZINE CORNER</h2>
+    <div style="margin-top:20px; line-height:1.8; color:var(--ink-light);">
+      <p>ZINE CORNER adalah ruang digital untuk publikasi zine independen.</p>
+      <p>Kami percaya autentisitas lebih penting dari kesempurnaan.</p>
+      <p><em>"Bukan marketplace. Bukan galeri elit. Hanya perpustakaan komunitas yang jujur."</em></p>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     CONTACT PAGE
-═══════════════════════════════════════════ -->
 <div id="contact-page">
   <div class="container">
-    <h2 class="page-title">Kontak & Temukan Kami</h2>
-    <div class="prose">
-      <p>Untuk pengiriman zine, kolaborasi, pertanyaan kurasi, atau sekadar menyapa — kami ada di sini.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-item">
-        <a href="https://instagram.com/zinecorner" target="_blank">
-          <div class="contact-platform">Instagram</div>
-          <div class="contact-handle">@zinecorner</div>
-        </a>
-      </div>
-      <div class="contact-item">
-        <a href="https://tokopedia.com/zinecorner" target="_blank">
-          <div class="contact-platform">Tokopedia</div>
-          <div class="contact-handle">tokopedia.com/zinecorner</div>
-        </a>
-      </div>
-      <div class="contact-item">
-        <a href="https://shopee.co.id/zinecorner" target="_blank">
-          <div class="contact-platform">Shopee</div>
-          <div class="contact-handle">shopee.co.id/zinecorner</div>
-        </a>
-      </div>
-      <div class="contact-item">
-        <a href="mailto:hello@zinecorner.id">
-          <div class="contact-platform">Email</div>
-          <div class="contact-handle">hello@zinecorner.id</div>
-        </a>
-      </div>
-    </div>
-
-    <div style="margin-top:36px; border-top:1px solid var(--rule); padding-top:24px;">
-      <div style="font-family:var(--font-ui); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:12px;">Kirim Zine</div>
-      <p style="font-size:13px; color:var(--ink-light); line-height:1.65; margin-bottom:16px;">
-        Gunakan Google Form di bawah untuk mengirimkan zine kamu. Setelah dikirim, admin akan memproses dan menambahkannya ke database.
-      </p>
-      <button class="btn-primary" onclick="openSubmitForm()">Buka Form Pengiriman</button>
+    <h2>Kontak</h2>
+    <div style="margin-top:20px">
+      <p>Email: hello@zinecorner.id</p>
+      <p>Instagram: @zinecorner</p>
+      <button class="btn-primary" onclick="openSubmitForm()" style="margin-top:20px">Kirim Zine</button>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════ -->
 <footer>
   <div class="footer-inner">
     <div>
       <div class="footer-col-title">ZINE CORNER</div>
-      <div class="footer-about">Ruang digital kecil untuk zine independen Indonesia. Bukan marketplace. Bukan galeri. Hanya perpustakaan komunitas yang jujur.</div>
+      <div class="footer-about">Ruang digital untuk zine independen Indonesia.</div>
     </div>
     <div>
       <div class="footer-col-title">Temukan Kami</div>
       <div class="footer-links">
-        <a href="#" id="footer-ig">Instagram</a>
-        <a href="#" id="footer-tokped">Tokopedia</a>
-        <a href="#" id="footer-shopee">Shopee</a>
-        <a href="#" id="footer-email">Email</a>
+        <a href="https://instagram.com/zinecorner" target="_blank">Instagram</a>
+        <a href="mailto:hello@zinecorner.id">Email</a>
       </div>
     </div>
     <div>
       <div class="footer-col-title">Navigasi</div>
       <div class="footer-links">
-        <a href="#" onclick="showPage('main'); return false;">Katalog Zine</a>
+        <a href="#" onclick="showPage('main'); return false;">Katalog</a>
         <a href="#" onclick="openSubmitForm(); return false;">Kirim Zine</a>
-        <a href="#" onclick="showPage('about'); return false;">Tentang Kami</a>
-        <a href="#" onclick="showPage('contact'); return false;">Kontak</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2025 ZINE CORNER — Ruang Zine Independen</span>
-    <span>Dibuat dengan niat, bukan algoritma.</span>
+    <span>© 2025 ZINE CORNER</span>
   </div>
 </footer>
 
-<!-- ═══════════════════════════════════════════
-     MODAL
-═══════════════════════════════════════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBg(event)">
-  <div class="modal" id="modal-box">
-    <button class="modal-close" onclick="closeModal()" aria-label="Tutup">✕</button>
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-cover" id="modal-cover"></div>
     <div class="modal-body">
       <div class="modal-kicker" id="modal-kicker"></div>
@@ -976,25 +924,10 @@
       <div class="modal-tags" id="modal-tags"></div>
       <div class="modal-stats" id="modal-stats"></div>
       <div class="modal-actions" id="modal-actions"></div>
-      <div class="payment-info" id="payment-info" style="display:none">
-        <span class="payment-label">Cara mendukung kreator</span>
-        <div class="payment-methods">
-          <div class="payment-method">QRIS</div>
-          <div class="payment-method">GoPay</div>
-          <div class="payment-method">OVO</div>
-          <div class="payment-method">Dana</div>
-          <div class="payment-method">LinkAja</div>
-        </div>
-        <div class="payment-note">Setelah pembayaran, hubungi kreator melalui DM Instagram atau email untuk konfirmasi dan mendapatkan akses file.</div>
-      </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     ADMIN PANEL (Tersembunyi)
-     Cara akses: Klik 5x di pojok kiri bawah layar
-═══════════════════════════════════════════ -->
 <div class="admin-trigger-area" id="adminTriggerArea"></div>
 <div class="admin-panel" id="adminPanel">
   <div class="admin-header">
@@ -1002,94 +935,37 @@
     <button onclick="closeAdminPanel()">✕</button>
   </div>
   <div class="admin-body">
-    <div class="admin-item" onclick="exportData()">
-      <span class="admin-item-icon">📥</span>
-      <span>Export Data Zine (JSON)</span>
-    </div>
-    <div class="admin-item" onclick="importData()">
-      <span class="admin-item-icon">📤</span>
-      <span>Import Data Zine</span>
-    </div>
-    <div class="admin-item" onclick="clearAllViews()">
-      <span class="admin-item-icon">👁️</span>
-      <span>Reset Semua View Counter</span>
-    </div>
-    <div class="admin-item danger" onclick="confirmResetAll()">
-      <span class="admin-item-icon">⚠️</span>
-      <span>Hapus Semua Data Zine</span>
-    </div>
-    <div class="admin-item" onclick="showConfigInfo()">
-      <span class="admin-item-icon">🔧</span>
-      <span>Info Konfigurasi</span>
-    </div>
+    <div class="admin-item" onclick="exportData()">📥 Export Data (JSON)</div>
+    <div class="admin-item" onclick="importData()">📤 Import Data</div>
+    <div class="admin-item danger" onclick="confirmResetAll()">⚠️ Hapus Semua Data</div>
+    <div class="admin-item" onclick="showConfigInfo()">🔧 Info Konfigurasi</div>
   </div>
 </div>
 
-<!-- Toast message -->
 <div class="toast-message" id="toastMessage"></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<!-- SCROLL TOP -->
-<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
-
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT with SUPABASE
-═══════════════════════════════════════════ -->
 <script>
-/* ================================================================
-   KONFIGURASI SUPABASE
-   GANTI DENGAN CREDENTIAL SUPABASE ANDA!
-   ================================================================ */
-const SUPABASE_CONFIG = {
-  url: 'https://mnsjpnmmwspmtmhcodwd.supabase.co',  // Ganti dengan URL Supabase Anda
-  anonKey: 'sb_publishable_22B5nhlHXX2jQhcLhugMTg_INLyLEYD',  // Ganti dengan anon key Supabase Anda
-};
+// ============================================================
+// KONFIGURASI SUPABASE - GANTI DENGAN CREDENTIAL ANDA!
+// ============================================================
+const SUPABASE_URL = 'https://mnsjpnmmwspmtmhcodwd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_22B5nhlHXX2jQhcLhugMTg_INLyLEYD'; // GANTI dengan publishable key asli!
 
-// Inisialisasi Supabase
+// Global variables
 let supabaseClient = null;
-let isSupabaseConnected = false;
-
-try {
-  if (supabase && SUPABASE_CONFIG.url !== 'https://mnsjpnmmwspmtmhcodwd.supabase.co') {
-    supabaseClient = supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-    isSupabaseConnected = true;
-    console.log('Supabase client initialized');
-  } else {
-    console.warn('Supabase tidak dikonfigurasi. Gunakan mode lokal hanya untuk testing.');
-  }
-} catch(e) {
-  console.error('Gagal inisialisasi Supabase:', e);
-}
-
-const CONFIG = {
-  formUrl: 'https://forms.gle/CUfNcnKt4uEocHZm9',  // Ganti dengan Google Form URL
-  igUrl: 'https://instagram.com/zinecorner',
-  tokped: 'https://tokopedia.com/zinecorner',
-  shopee: 'https://shopee.co.id/zinecorner',
-  emailUrl: 'mailto:hello@zinecorner.id',
-};
+let allZines = [];
+let activeGenre = 'Semua';
 
 const GENRES = ['Semua', 'Emotional', 'Experimental', 'Local Voices', 'Philosophy', 'Visual Zine', 'Raw / Chaos', 'AI Assisted'];
-let activeGenre = 'Semua';
-let allZines = [];
 
-/* ─── UTILITY ─── */
+// Utility functions
 function showToast(msg, isError = false) {
   const toast = document.getElementById('toastMessage');
   toast.textContent = msg;
   toast.style.background = isError ? 'var(--accent)' : 'var(--ink)';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2500);
-}
-
-function updateFooterLinks() {
-  const ig = document.getElementById('footer-ig');
-  const tp = document.getElementById('footer-tokped');
-  const sh = document.getElementById('footer-shopee');
-  const em = document.getElementById('footer-email');
-  if (ig) ig.href = CONFIG.igUrl;
-  if (tp) tp.href = CONFIG.tokped;
-  if (sh) sh.href = CONFIG.shopee;
-  if (em) em.href = CONFIG.emailUrl;
 }
 
 function escapeHtml(str) {
@@ -1102,84 +978,64 @@ function escapeHtml(str) {
   });
 }
 
-function getCoverUrl(z) {
-  if (z.cover_url && z.cover_url.startsWith('http')) {
-    const match = z.cover_url.match(/\/d\/(.*?)\//);
-    if (match) return `https://drive.google.com/uc?export=view&id=${match[1]}`;
-    return z.cover_url;
-  }
-  return '';
-}
-
-function renderCover(z, className = 'card-cover') {
-  const url = getCoverUrl(z);
+// Render card
+function renderCard(z) {
+  const harga = z.harga && z.harga !== '0' ? `Rp ${parseInt(z.harga).toLocaleString('id-ID')}` : 'Gratis';
   const initial = z.judul ? z.judul[0].toUpperCase() : '?';
   const aiBadgeClass = z.ai_status === 'AI Assisted' ? 'assisted' : z.ai_status === 'Experimental Synthetic' ? 'synthetic' : 'human';
   const aiBadgeLabel = z.ai_status === 'Human Written' ? 'Human' : z.ai_status === 'AI Assisted' ? 'AI Assisted' : 'Synthetic';
-  return `<div class="${className}">
-    ${url
-      ? `<img src="${url}" alt="${z.judul}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=cover-placeholder><span class=cover-initial>${initial}</span><span>${z.genre||'Zine'}</span></div><div class=ai-badge ${aiBadgeClass}>${aiBadgeLabel}</div>'">`
-      : `<div class="cover-placeholder"><span class="cover-initial">${initial}</span><span>${z.genre || 'Zine'}</span></div>`
-    }
-    <div class="ai-badge ${aiBadgeClass}">${aiBadgeLabel}</div>
-  </div>`;
-}
-
-function renderCard(z) {
-  const harga = z.harga && z.harga !== '0' ? `Rp ${parseInt(z.harga).toLocaleString('id-ID')}` : 'Gratis';
-  return `<div class="zine-card" onclick="openZine('${z.id}')">
-    ${renderCover(z, 'card-cover')}
-    <div class="card-title">${escapeHtml(z.judul)}</div>
-    <div class="card-author">${escapeHtml(z.penulis)}</div>
-    <div class="card-note">${escapeHtml((z.creator_note || '').substring(0, 80))}${(z.creator_note || '').length > 80 ? '…' : ''}</div>
-    <div class="card-meta">
-      ${z.genre ? `<span class="tag">${escapeHtml(z.genre)}</span>` : ''}
-      <span class="tag price">${harga}</span>
-      <span class="hit-count">👁 ${z.views || 0}</span>
+  
+  return `
+    <div class="zine-card" onclick="openZine('${z.id}')">
+      <div class="card-cover">
+        <div class="cover-placeholder">
+          <span class="cover-initial">${initial}</span>
+          <span>${z.genre || 'Zine'}</span>
+        </div>
+        <div class="ai-badge ${aiBadgeClass}">${aiBadgeLabel}</div>
+      </div>
+      <div class="card-title">${escapeHtml(z.judul)}</div>
+      <div class="card-author">${escapeHtml(z.penulis)}</div>
+      <div class="card-note">${escapeHtml((z.creator_note || '').substring(0, 60))}</div>
+      <div class="card-meta">
+        <span class="tag">${escapeHtml(z.genre || 'Zine')}</span>
+        <span class="tag price">${harga}</span>
+        <span class="hit-count">👁 ${z.views || 0}</span>
+      </div>
     </div>
-  </div>`;
+  `;
 }
 
 function renderHighlight(z) {
   const harga = z.harga && z.harga !== '0' ? `Rp ${parseInt(z.harga).toLocaleString('id-ID')}` : 'Gratis';
-  const coverUrl = getCoverUrl(z);
-  const initial = z.judul ? z.judul[0].toUpperCase() : '?';
-  return `<div class="highlight-card" onclick="openZine('${z.id}')">
-    <div class="highlight-cover">
-      ${coverUrl
-        ? `<img src="${coverUrl}" alt="${z.judul}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=highlight-cover-placeholder>${initial}</div>'">`
-        : `<div class="highlight-cover-placeholder">${initial}</div>`}
-    </div>
-    <div class="highlight-body">
-      <div class="highlight-kicker">✦ Editor's Highlight</div>
-      <h3 class="highlight-title">${escapeHtml(z.judul)}</h3>
-      <div class="highlight-author">oleh ${escapeHtml(z.penulis)}</div>
-      <div class="highlight-note">${escapeHtml(z.creator_note || '')}</div>
-      <div class="highlight-tags">
-        ${z.genre ? `<span class="tag">${escapeHtml(z.genre)}</span>` : ''}
-        <span class="tag">${escapeHtml(z.ai_status)}</span>
-        <span class="tag price">${harga}</span>
+  
+  return `
+    <div class="highlight-card" onclick="openZine('${z.id}')">
+      <div class="highlight-cover">
+        <div class="cover-placeholder">
+          <span class="cover-initial">${z.judul ? z.judul[0].toUpperCase() : '?'}</span>
+        </div>
       </div>
-      <span class="highlight-cta">Buka zine ini →</span>
+      <div class="highlight-body">
+        <div class="highlight-kicker">✦ Editor's Pick</div>
+        <h3 class="highlight-title">${escapeHtml(z.judul)}</h3>
+        <div class="highlight-author">oleh ${escapeHtml(z.penulis)}</div>
+        <div class="highlight-note">${escapeHtml(z.creator_note || '')}</div>
+        <div class="highlight-tags">
+          <span class="tag">${escapeHtml(z.genre)}</span>
+          <span class="tag">${escapeHtml(z.ai_status)}</span>
+          <span class="tag price">${harga}</span>
+        </div>
+        <span class="highlight-cta">Baca →</span>
+      </div>
     </div>
-  </div>`;
+  `;
 }
 
-function renderEmptyState(containerId, message = 'Belum ada zine yang tersedia') {
-  const container = document.getElementById(containerId);
-  if (container) {
-    container.innerHTML = `<div class="empty-state">
-      <div class="empty-state-icon">📖</div>
-      <div>${message}</div>
-      <button class="btn-primary" onclick="openSubmitForm()" style="margin-top:16px">+ Kirim Zine Pertama</button>
-    </div>`;
-  }
-}
-
-/* ─── FETCH FROM SUPABASE ─── */
-async function fetchZinesFromSupabase() {
-  if (!supabaseClient || !isSupabaseConnected) {
-    console.warn('Supabase tidak tersedia');
+// Fetch data from Supabase
+async function fetchZines() {
+  if (!supabaseClient) {
+    console.error('Supabase client not initialized');
     return [];
   }
   
@@ -1190,145 +1046,59 @@ async function fetchZinesFromSupabase() {
       .order('created_at', { ascending: false });
     
     if (error) throw error;
+    console.log('✅ Data fetched:', data?.length || 0, 'zines');
     return data || [];
   } catch(e) {
-    console.error('Error fetching from Supabase:', e);
-    showToast('Gagal mengambil data dari Supabase', true);
+    console.error('❌ Fetch error:', e);
+    showToast('Gagal mengambil data: ' + e.message, true);
     return [];
   }
 }
 
-/* ─── VIEW COUNTER (Supabase + localStorage) ─── */
+// Update view count
 async function updateViewCount(id, currentViews) {
-  if (!supabaseClient || !isSupabaseConnected) return;
+  if (!supabaseClient) return;
   
-  // Cek apakah sudah di-count di localStorage untuk session ini
-  const sessionKey = `zc_viewed_${id}`;
+  const sessionKey = `viewed_${id}`;
   if (sessionStorage.getItem(sessionKey)) return;
   
-  const newViews = (currentViews || 0) + 1;
   sessionStorage.setItem(sessionKey, 'true');
+  const newViews = (currentViews || 0) + 1;
   
   try {
-    const { error } = await supabaseClient
+    await supabaseClient
       .from('zines')
       .update({ views: newViews })
       .eq('id', id);
-    
-    if (error) throw error;
-    
-    // Update local array
-    const zineIndex = allZines.findIndex(z => z.id === id);
-    if (zineIndex !== -1) {
-      allZines[zineIndex].views = newViews;
-    }
   } catch(e) {
     console.error('Error updating view count:', e);
   }
 }
 
-/* ─── DELETE ALL ZINES (Admin) ─── */
-async function deleteAllZines() {
-  if (!supabaseClient || !isSupabaseConnected) {
-    showToast('Supabase tidak terhubung', true);
-    return false;
-  }
-  
-  try {
-    const { error } = await supabaseClient
-      .from('zines')
-      .delete()
-      .neq('id', '0'); // Delete all
-    
-    if (error) throw error;
-    return true;
-  } catch(e) {
-    console.error('Error deleting zines:', e);
-    showToast('Gagal menghapus data: ' + e.message, true);
-    return false;
-  }
-}
-
-/* ─── SAVE ZINE TO SUPABASE (Admin) ─── */
-async function saveZineToSupabase(zine) {
-  if (!supabaseClient || !isSupabaseConnected) {
-    showToast('Supabase tidak terhubung', true);
-    return false;
-  }
-  
-  try {
-    const { error } = await supabaseClient
-      .from('zines')
-      .upsert(zine, { onConflict: 'id' });
-    
-    if (error) throw error;
-    return true;
-  } catch(e) {
-    console.error('Error saving zine:', e);
-    showToast('Gagal menyimpan zine: ' + e.message, true);
-    return false;
-  }
-}
-
-/* ─── OPEN ZINE MODAL ─── */
+// Open modal
 async function openZine(id) {
   const z = allZines.find(x => x.id === id);
   if (!z) return;
-
-  // Update view count
+  
   await updateViewCount(id, z.views);
-  const currentViews = z.views + 1;
   
   const harga = z.harga && z.harga !== '0' ? `Rp ${parseInt(z.harga).toLocaleString('id-ID')}` : 'Gratis';
-  const coverUrl = getCoverUrl(z);
-  const initial = z.judul ? z.judul[0].toUpperCase() : '?';
-
-  document.getElementById('modal-cover').innerHTML = coverUrl
-    ? `<img src="${coverUrl}" alt="${z.judul}" onerror="this.parentElement.innerHTML='<div class=modal-cover-placeholder>${initial}</div>'">`
-    : `<div class="modal-cover-placeholder">${initial}</div>`;
-
+  
   document.getElementById('modal-kicker').textContent = z.genre || 'Zine';
   document.getElementById('modal-title').textContent = z.judul;
   document.getElementById('modal-author').textContent = 'oleh ' + z.penulis;
   document.getElementById('modal-note').innerHTML = `<span class="modal-note-label">Creator Note</span>${escapeHtml(z.creator_note || '—')}`;
-
-  document.getElementById('modal-tags').innerHTML =
-    `<span class="tag">${escapeHtml(z.genre || 'Zine')}</span>
-     <span class="tag">${escapeHtml(z.ai_status)}</span>
-     <span class="tag price">${harga}</span>`;
-
-  document.getElementById('modal-stats').innerHTML =
-    `<span>👁 ${currentViews} pembaca</span>
-     ${z.terjual ? `<span>📦 ${z.terjual} terjual</span>` : ''}
-     <span class="reader-location" id="modal-location">📍 membaca sekarang…</span>`;
-
-  let actions = '';
-  if (z.link_baca) actions += `<a href="${z.link_baca}" target="_blank" class="modal-btn primary">Baca Online →</a>`;
-  if (z.harga && z.harga !== '0') {
-    actions += `<button class="modal-btn support" onclick="togglePayment()">Dukung Kreator</button>`;
-  }
-  actions += `<button class="modal-btn" onclick="closeModal()">Tutup</button>`;
-  document.getElementById('modal-actions').innerHTML = actions;
-
-  document.getElementById('payment-info').style.display = 'none';
+  document.getElementById('modal-tags').innerHTML = `
+    <span class="tag">${escapeHtml(z.genre)}</span>
+    <span class="tag">${escapeHtml(z.ai_status)}</span>
+    <span class="tag price">${harga}</span>
+  `;
+  document.getElementById('modal-stats').innerHTML = `<span>👁 ${(z.views || 0) + 1} pembaca</span>`;
+  document.getElementById('modal-actions').innerHTML = `
+    <button class="modal-btn" onclick="closeModal()">Tutup</button>
+  `;
   document.getElementById('modal-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-
-  // Get location (optional)
-  try {
-    const res = await fetch('https://ipapi.co/json/');
-    const d = await res.json();
-    const city = d.city || d.region || 'Indonesia';
-    const el = document.getElementById('modal-location');
-    if (el) el.textContent = '📍 dibaca dari ' + city;
-  } catch(e) {
-    // Silent fail
-  }
-}
-
-function togglePayment() {
-  const pi = document.getElementById('payment-info');
-  pi.style.display = pi.style.display === 'none' ? 'block' : 'none';
 }
 
 function closeModal() {
@@ -1340,151 +1110,91 @@ function closeModalOnBg(e) {
   if (e.target === document.getElementById('modal-overlay')) closeModal();
 }
 
-/* ─── GENRE TABS ─── */
-function renderGenreTabs() {
-  const tabs = document.getElementById('genre-tabs');
-  tabs.innerHTML = GENRES.map(g =>
-    `<button class="genre-tab ${g === activeGenre ? 'active' : ''}" onclick="selectGenre('${g}')">${g}</button>`
-  ).join('');
-}
-
-function selectGenre(g) {
-  activeGenre = g;
-  renderGenreTabs();
-  renderGenreGrid();
-}
-
-function renderGenreGrid() {
-  const filtered = activeGenre === 'Semua'
-    ? allZines
-    : allZines.filter(z =>
-        activeGenre === 'AI Assisted'
-          ? z.ai_status === 'AI Assisted' || z.ai_status === 'Experimental Synthetic'
-          : z.genre === activeGenre
-      );
-  const grid = document.getElementById('genre-grid');
-  if (!filtered.length) {
-    grid.innerHTML = '<div style="font-family:var(--font-ui);font-size:12px;color:var(--ink-faint);padding:20px 0;grid-column:1/-1;text-align:center">Belum ada zine di genre ini.</div>';
-    return;
-  }
-  grid.innerHTML = filtered.slice(0, 8).map(renderCard).join('');
-}
-
-/* ─── RENDER ALL SECTIONS ─── */
+// Render all sections
 function renderSections() {
+  console.log('Rendering sections, total zines:', allZines.length);
+  
   if (!allZines.length) {
-    // Empty states for all sections
-    renderEmptyState('highlight-container', 'Belum ada zine highlight');
-    renderEmptyState('genre-grid', 'Belum ada zine');
-    renderEmptyState('editor-grid', 'Belum ada pilihan editor');
-    renderEmptyState('popular-grid', 'Belum ada data');
-    renderEmptyState('bestseller-grid', 'Belum ada data');
-    renderEmptyState('new-grid', 'Belum ada zine terbaru');
-    
-    document.getElementById('stats-bar').innerHTML = '<b>0</b> zine tersedia · Kirim zine pertamamu!';
-    document.getElementById('marquee-inner').innerHTML = '<span>✨ ZINE CORNER — Kirim zine pertamamu ✨</span>';
+    document.getElementById('stats-bar').innerHTML = '<b>0</b> zine tersedia';
+    document.getElementById('marquee-inner').innerHTML = '<span>✨ ZINE CORNER ✨</span>';
+    document.getElementById('highlight-container').innerHTML = '<div class="empty-state">Belum ada zine. Kirim zine pertama!</div>';
+    document.getElementById('genre-grid').innerHTML = '<div class="empty-state">Belum ada zine</div>';
+    document.getElementById('editor-grid').innerHTML = '<div class="empty-state">Belum ada zine</div>';
+    document.getElementById('popular-grid').innerHTML = '<div class="empty-state">Belum ada data</div>';
+    document.getElementById('bestseller-grid').innerHTML = '<div class="empty-state">Belum ada data</div>';
+    document.getElementById('new-grid').innerHTML = '<div class="empty-state">Belum ada zine</div>';
     return;
   }
   
+  // Stats
   const totalViews = allZines.reduce((s, z) => s + (parseInt(z.views) || 0), 0);
-  const totalTerjual = allZines.reduce((s, z) => s + (parseInt(z.terjual) || 0), 0);
-  document.getElementById('stats-bar').innerHTML =
-    `<b>${allZines.length}</b> zine tersedia &nbsp;·&nbsp; <b>${totalViews}</b> total pembaca &nbsp;·&nbsp; <b>${totalTerjual}</b> terjual &nbsp;·&nbsp; Diperbarui setiap kunjungan`;
-
-  const titles = allZines.map(z => `<b>${escapeHtml(z.judul)}</b><span>oleh ${escapeHtml(z.penulis)}</span>`).join('');
-  const m = titles + titles;
-  document.getElementById('marquee-inner').innerHTML = m || '<span>✨ ZINE CORNER ✨</span>';
-
-  const highlights = allZines.filter(z => z.highlight === true || z.highlight === 'ya');
-  const hContainer = document.getElementById('highlight-container');
-  if (highlights.length) {
-    hContainer.innerHTML = renderHighlight(highlights[0]);
-  } else if (allZines.length) {
-    hContainer.innerHTML = renderHighlight(allZines[0]);
-  } else {
-    renderEmptyState('highlight-container', 'Belum ada zine highlight');
-  }
-
-  renderGenreTabs();
-  renderGenreGrid();
-
-  const editors = allZines.filter(z => z.editor_pick === true || z.editor_pick === 'ya');
-  const edGrid = document.getElementById('editor-grid');
-  if (editors.length) {
-    edGrid.innerHTML = editors.slice(0, 4).map(renderCard).join('');
-  } else if (allZines.length) {
-    edGrid.innerHTML = allZines.slice(0, 4).map(renderCard).join('');
-  } else {
-    renderEmptyState('editor-grid', 'Belum ada pilihan editor');
-  }
-
-  const byViews = [...allZines].sort((a,b) => (parseInt(b.views)||0) - (parseInt(a.views)||0));
-  const popGrid = document.getElementById('popular-grid');
-  if (byViews.length) {
-    popGrid.innerHTML = byViews.slice(0, 4).map(renderCard).join('');
-  } else {
-    renderEmptyState('popular-grid', 'Belum ada data');
-  }
-
-  const bySold = [...allZines].sort((a,b) => (parseInt(b.terjual)||0) - (parseInt(a.terjual)||0));
-  const bestGrid = document.getElementById('bestseller-grid');
-  if (bySold.length) {
-    bestGrid.innerHTML = bySold.slice(0, 4).map(renderCard).join('');
-  } else {
-    renderEmptyState('bestseller-grid', 'Belum ada data');
-  }
-
+  document.getElementById('stats-bar').innerHTML = `<b>${allZines.length}</b> zine tersedia · <b>${totalViews}</b> total pembaca`;
+  
+  // Marquee
+  const titles = allZines.map(z => `<b>${escapeHtml(z.judul)}</b> oleh ${escapeHtml(z.penulis)}`).join(' · ');
+  document.getElementById('marquee-inner').innerHTML = titles + ' · ' + titles;
+  
+  // Highlight
+  const highlight = allZines.find(z => z.highlight === true) || allZines[0];
+  document.getElementById('highlight-container').innerHTML = renderHighlight(highlight);
+  
+  // Genre tabs
+  const tabsHtml = GENRES.map(g => `<button class="genre-tab ${g === activeGenre ? 'active' : ''}" onclick="selectGenre('${g}')">${g}</button>`).join('');
+  document.getElementById('genre-tabs').innerHTML = tabsHtml;
+  
+  // Genre grid
+  const filtered = activeGenre === 'Semua' ? allZines : allZines.filter(z => z.genre === activeGenre);
+  document.getElementById('genre-grid').innerHTML = filtered.slice(0, 8).map(renderCard).join('');
+  
+  // Editor picks
+  const editorPicks = allZines.filter(z => z.editor_pick === true);
+  document.getElementById('editor-grid').innerHTML = (editorPicks.length ? editorPicks : allZines).slice(0, 4).map(renderCard).join('');
+  
+  // Most viewed
+  const byViews = [...allZines].sort((a,b) => (b.views||0) - (a.views||0));
+  document.getElementById('popular-grid').innerHTML = byViews.slice(0, 4).map(renderCard).join('');
+  
+  // Best sellers
+  const bySold = [...allZines].sort((a,b) => (b.terjual||0) - (a.terjual||0));
+  document.getElementById('bestseller-grid').innerHTML = bySold.slice(0, 4).map(renderCard).join('');
+  
+  // Latest
   const byDate = [...allZines].sort((a,b) => new Date(b.tanggal||0) - new Date(a.tanggal||0));
-  const newGrid = document.getElementById('new-grid');
-  if (byDate.length) {
-    newGrid.innerHTML = byDate.slice(0, 8).map(renderCard).join('');
-  } else {
-    renderEmptyState('new-grid', 'Belum ada zine terbaru');
-  }
+  document.getElementById('new-grid').innerHTML = byDate.slice(0, 8).map(renderCard).join('');
 }
 
-/* ─── PAGE NAVIGATION ─── */
+function selectGenre(genre) {
+  activeGenre = genre;
+  renderSections();
+}
+
+// Page navigation
 function showPage(page) {
   document.getElementById('main-content').style.display = page === 'main' ? 'block' : 'none';
   document.getElementById('about-page').classList.toggle('active', page === 'about');
   document.getElementById('contact-page').classList.toggle('active', page === 'contact');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0 });
 }
 
 function openSubmitForm() {
-  if (CONFIG.formUrl && !CONFIG.formUrl.includes('GANTI')) {
-    window.open(CONFIG.formUrl, '_blank');
-  } else {
-    alert('Google Form belum dikonfigurasi. Silakan ganti CONFIG.formUrl di kode.');
-  }
+  window.open('https://forms.gle/CUfNcnKt4uEocHZm9', '_blank');
 }
 
-function scrollToAll() {
-  document.getElementById('terbaru-section').scrollIntoView({ behavior: 'smooth' });
-}
-
-/* ─── ADMIN PANEL FUNCTIONS ─── */
+// Admin functions
 let clickCount = 0;
 let clickTimer = null;
 
 function initAdminTrigger() {
   const trigger = document.getElementById('adminTriggerArea');
-  if (trigger) {
-    trigger.addEventListener('click', () => {
-      clickCount++;
-      if (clickTimer) clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clickCount = 0; }, 800);
-      if (clickCount >= 5) {
-        clickCount = 0;
-        toggleAdminPanel();
-      }
-    });
-  }
-}
-
-function toggleAdminPanel() {
-  const panel = document.getElementById('adminPanel');
-  panel.classList.toggle('open');
+  trigger.addEventListener('click', () => {
+    clickCount++;
+    if (clickTimer) clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+    if (clickCount >= 5) {
+      clickCount = 0;
+      document.getElementById('adminPanel').classList.toggle('open');
+    }
+  });
 }
 
 function closeAdminPanel() {
@@ -1492,19 +1202,15 @@ function closeAdminPanel() {
 }
 
 function exportData() {
-  if (!allZines.length) {
-    showToast('Tidak ada data untuk diexport', true);
-    return;
-  }
   const dataStr = JSON.stringify(allZines, null, 2);
   const blob = new Blob([dataStr], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `zinecorner_backup_${new Date().toISOString().slice(0,19)}.json`;
+  a.download = `zines_backup_${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast('Data berhasil diexport');
+  showToast('Data exported');
 }
 
 function importData() {
@@ -1513,27 +1219,20 @@ function importData() {
   input.accept = 'application/json';
   input.onchange = async (e) => {
     const file = e.target.files[0];
-    if (!file) return;
     const reader = new FileReader();
     reader.onload = async (ev) => {
       try {
         const imported = JSON.parse(ev.target.result);
-        if (Array.isArray(imported) && imported.length) {
-          // Save to Supabase if connected
-          if (supabaseClient && isSupabaseConnected) {
-            showToast('Menyimpan ke Supabase...');
-            for (const zine of imported) {
-              await saveZineToSupabase(zine);
-            }
-            showToast(`Berhasil import ${imported.length} zine ke Supabase`);
+        if (Array.isArray(imported) && supabaseClient) {
+          for (const zine of imported) {
+            await supabaseClient.from('zines').upsert(zine);
           }
           allZines = imported;
           renderSections();
-        } else {
-          showToast('Format file tidak valid', true);
+          showToast(`Imported ${imported.length} zines`);
         }
       } catch(err) {
-        showToast('Gagal membaca file', true);
+        showToast('Invalid file', true);
       }
     };
     reader.readAsText(file);
@@ -1541,87 +1240,66 @@ function importData() {
   input.click();
 }
 
-async function clearAllViews() {
-  if (!supabaseClient || !isSupabaseConnected) {
-    showToast('Supabase tidak terhubung', true);
-    return;
-  }
-  
-  try {
-    for (const zine of allZines) {
-      await supabaseClient
-        .from('zines')
-        .update({ views: 0 })
-        .eq('id', zine.id);
-      zine.views = 0;
-    }
-    sessionStorage.clear(); // Clear session view tracking
-    renderSections();
-    showToast('Semua view counter telah direset');
-  } catch(e) {
-    showToast('Gagal reset views: ' + e.message, true);
-  }
-}
-
 async function confirmResetAll() {
-  if (confirm('⚠️ PERINGATAN: Ini akan menghapus SEMUA data zine dari Supabase! Lanjutkan?')) {
-    if (confirm('Yakin sekali? Data tidak bisa dikembalikan!')) {
-      const success = await deleteAllZines();
-      if (success) {
+  if (confirm('Hapus semua data? TINDAKAN INI TIDAK DAPAT DIBATALKAN!')) {
+    if (supabaseClient) {
+      const { error } = await supabaseClient.from('zines').delete().neq('id', '0');
+      if (!error) {
         allZines = [];
         renderSections();
-        showToast('Semua data zine telah dihapus dari Supabase');
+        showToast('Semua data telah dihapus');
       }
     }
   }
 }
 
 function showConfigInfo() {
-  alert(`📋 KONFIGURASI ZINE CORNER\n\n` +
-    `Supabase URL: ${SUPABASE_CONFIG.url === 'https://mnsjpnmmwspmtmhcodwd.supabase.co' ? '❌ Belum diatur' : '✅ Terkonfigurasi'}\n` +
-    `Supabase Status: ${isSupabaseConnected ? '✅ Terhubung' : '❌ Tidak terhubung'}\n` +
-    `Form URL: ${CONFIG.formUrl.includes('GANTI') ? '❌ Belum diatur' : '✅ Terkonfigurasi'}\n` +
-    `Total Zine di Database: ${allZines.length}\n\n` +
-    `💡 Cara Setup Supabase:\n` +
-    `1. Buat project di https://supabase.com\n` +
-    `2. Buat table 'zines' dengan struktur yang sesuai\n` +
-    `3. Ganti SUPABASE_CONFIG.url dan anonKey di kode\n` +
-    `4. Refresh halaman\n\n` +
-    `🔧 Admin Panel: Klik 5x di pojok kiri bawah layar`);
+  alert(`⚙️ Konfigurasi\n\nSupabase URL: ${SUPABASE_URL}\nTerhubung: ${supabaseClient ? '✅ Ya' : '❌ Tidak'}\nTotal Zine: ${allZines.length}\n\nAdmin Panel: Klik 5x pojok kiri bawah`);
 }
 
-/* ─── SCROLL TOP BUTTON ─── */
-window.addEventListener('scroll', () => {
-  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
-});
-
-/* ─── INIT ─── */
+// Initialize
 async function init() {
-  updateFooterLinks();
-  initAdminTrigger();
+  console.log('Initializing...');
   
-  // Fetch data from Supabase
-  if (supabaseClient && isSupabaseConnected) {
-    showToast('Menghubungkan ke Supabase...');
-    const data = await fetchZinesFromSupabase();
-    if (data && data.length) {
-      allZines = data;
-      showToast(`Berhasil memuat ${allZines.length} zine dari Supabase`);
-    } else {
-      allZines = [];
-      showToast('Belum ada data di Supabase. Kirim zine pertama!', false);
-    }
-  } else {
-    showToast('⚠️ Supabase belum dikonfigurasi. Silakan setup credential terlebih dahulu.', true);
-    allZines = [];
+  // Check if Supabase is available
+  if (typeof supabase === 'undefined') {
+    console.error('Supabase library not loaded!');
+    showToast('Supabase library gagal dimuat!', true);
+    return;
   }
   
+  // Create Supabase client
+  supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  console.log('Supabase client created');
+  
+  // Fetch data
+  const data = await fetchZines();
+  allZines = data;
+  
+  // Render UI
   renderSections();
+  
+  // Show status
+  if (allZines.length === 0) {
+    showToast('Belum ada data. Silakan tambah zine pertama via admin panel atau form.', false);
+  } else {
+    showToast(`✅ ${allZines.length} zine dimuat`);
+  }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+// Event listeners
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+  initAdminTrigger();
+  
+  // Scroll top button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scroll-top');
+    if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+  });
+});
 
-document.addEventListener('keydown', e => {
+document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 </script>
